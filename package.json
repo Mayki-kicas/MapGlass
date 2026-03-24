@@ -1,0 +1,43 @@
+{
+  "name": "mapglass",
+  "version": "0.1.0",
+  "description": "Beautiful React map components built on MapLibre GL for Next.js",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "npm --prefix examples/next-app run dev",
+    "dev:install": "npm --prefix examples/next-app install",
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "publish:check": "npm run typecheck && npm run build && npm_config_cache=.npm-cache npm pack --dry-run",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo 'Add your linter here'"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "maplibre-gl": ">=4"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.5.5"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3"
+  }
+}
